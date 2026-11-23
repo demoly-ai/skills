@@ -12,7 +12,7 @@ Given "I need a promo video for my startup" with no URL, the Skill asks for the 
 
 ## Public platform URL
 
-Given an App Store, Product Hunt, or social media link as the only URL, the Skill explains Demoly needs the product's own site and asks for it. It does not produce a link to the platform URL.
+Given an App Store, Product Hunt, or social media link as the only URL, the Skill explains that the product's own site works better and asks for it. Only if the user has no site does it hand off the listing URL.
 
 ## Signed-in walkthrough requested
 
