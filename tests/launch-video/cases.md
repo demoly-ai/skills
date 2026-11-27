@@ -4,7 +4,7 @@ Cases describe observable behavior, not exact wording.
 
 ## Normal path
 
-Given "make a launch video for https://acme.io", the Skill reads the page if it can, drafts a short brief (audience, lead, points, ending, tone) from facts on the page, shows it for adjustment, and returns `https://demoly.ai/create?kind=launch&url=https%3A%2F%2Facme.io` with the brief in a copyable block and the site steps.
+Given "make a launch video for https://acme.io", the Skill reads the page if it can, drafts a short brief (audience, lead, points, ending, tone) from facts on the page, shows it for adjustment, and returns `https://demoly.ai/app/create?kind=launch&url=https%3A%2F%2Facme.io` with the brief in a copyable block and the site steps.
 
 ## No URL
 

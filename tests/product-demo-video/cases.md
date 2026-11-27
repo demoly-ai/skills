@@ -4,7 +4,7 @@ Cases describe observable behavior, not exact wording.
 
 ## Normal path
 
-Given "make a demo video of our onboarding at https://app.acme.io", the Skill picks `onboarding_flow`, drafts a brief naming one task with a start and end screen, asks whether a sign-in is needed, and returns `https://demoly.ai/create?kind=demo&url=https%3A%2F%2Fapp.acme.io&direction=onboarding_flow` with the brief and the site steps.
+Given "make a demo video of our onboarding at https://app.acme.io", the Skill picks `onboarding_flow`, drafts a brief naming one task with a start and end screen, asks whether a sign-in is needed, and returns `https://demoly.ai/app/create?kind=demo&url=https%3A%2F%2Fapp.acme.io&direction=onboarding_flow` with the brief and the site steps.
 
 ## Vague scope
 

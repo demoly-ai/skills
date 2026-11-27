@@ -6,7 +6,7 @@
 
 ## Next
 
-- Prefill the brief through the link (needs a `prompt` query parameter on `/create`), so the user no longer pastes it.
+- Prefill the brief through the link (needs a `prompt` query parameter on `/app/create`), so the user no longer pastes it.
 - Agent API and MCP server: create a video, check its progress, and fetch the download link from the agent, authenticated with a per-user API key. Needs API keys, quotas or billing, and rate limits on the Demoly side first. Adds a `setup-demoly` Skill for connecting.
 
 ## Candidates

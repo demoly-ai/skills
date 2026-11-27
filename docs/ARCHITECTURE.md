@@ -19,7 +19,7 @@ Each direct child of `skills/` is one installable Skill. Skills are installed on
 ## Rules
 
 1. One Skill per distinct user goal and trigger. Launch videos and product demos have different inputs (marketing page vs. signed-in app) and different safety rules, so they are separate.
-2. The Skill is the workflow; demoly.ai is the capability. Until Demoly has an agent API, every Skill ends with a handoff link to `https://demoly.ai/create` (`kind`, `url`, `direction` query parameters). Do not describe tools or APIs that do not exist.
+2. The Skill is the workflow; demoly.ai is the capability. Until Demoly has an agent API, every Skill ends with a handoff link to `https://demoly.ai/app/create` (`kind`, `url`, `direction` query parameters). Do not describe tools or APIs that do not exist.
 3. Facts in Skills must match the live product: kinds, directions, option names, UI labels, routes. When the product changes, update `references/demoly-handoff.md` in every Skill and the behavior cases.
 4. Never invent prices, durations, numbers, or customers. Never handle passwords.
 5. Bump the version in all three manifests together for a release (the validator checks they match).

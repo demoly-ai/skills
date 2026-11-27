@@ -5,7 +5,7 @@ Shared by `launch-video` and `product-demo-video`. Keep both copies identical.
 ## Create link
 
 ```text
-https://demoly.ai/create?kind=<kind>&url=<encoded product URL>[&direction=<direction>]
+https://demoly.ai/app/create?kind=<kind>&url=<encoded product URL>[&direction=<direction>]
 ```
 
 - `kind`: `launch` for a launch video, `demo` for a product demo.
@@ -17,14 +17,14 @@ These values only fill in the first step; the user can still change them. The br
 Example:
 
 ```text
-https://demoly.ai/create?kind=demo&url=https%3A%2F%2Fapp.acme.io&direction=onboarding_flow
+https://demoly.ai/app/create?kind=demo&url=https%3A%2F%2Fapp.acme.io&direction=onboarding_flow
 ```
 
 ## Account and access
 
 - Making a video needs a Demoly account. The user can sign up on the site with Google or email.
 - There is a daily limit on new videos per account. If the site says the limit is reached, the user can try again the next day.
-- Finished and in-progress videos are listed at https://demoly.ai/library.
+- Finished and in-progress videos are listed at https://demoly.ai/app/library.
 
 ## What not to promise
 

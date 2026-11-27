@@ -41,8 +41,8 @@ Show the brief and let the user adjust it. Demoly may then ask up to a few clari
 
 Ask whether the flow needs a signed-in account in the product.
 
-- If not, nothing to do: "Login (Optional)" stays on "No login needed".
-- If yes, the user opens "Login (Optional)", chooses the live browser option, and signs in themselves in a real browser window on the site, then presses "I've logged in". They should use a demo or test account with sample data if possible. **Never ask for, accept, or repeat the product's password in chat.** If the user pastes one, tell them not to share it and to sign in in the live window instead.
+- If not, nothing to do: "Log in (optional)" stays on "No login needed".
+- If yes, the user opens "Log in (optional)", chooses the live browser option, and signs in themselves in a real browser window on the site, then presses "I've logged in". They should use a demo or test account with sample data if possible. **Never ask for, accept, or repeat the product's password in chat.** If the user pastes one, tell them not to share it and to sign in in the live window instead.
 
 By default Demoly blocks write requests to the product, so it looks around without saving, sending, or deleting anything. Explain that the recording only shows what the account can already see, so sample data makes a better video than an empty account.
 
@@ -56,7 +56,7 @@ Give the user the create link with `kind=demo`, their URL, and the direction (se
 
 1. Open the link and sign in or create a Demoly account.
 2. On the first step, "Product demo" and the direction are already selected and the URL is filled in. Paste the brief into the text box.
-3. If the flow needs a sign-in, open "Login (Optional)", choose the live browser, sign in, and press "I've logged in".
+3. If the flow needs a sign-in, open "Log in (optional)", choose the live browser, sign in, and press "I've logged in".
 4. Answer any questions, choose options, and generate. A demo takes longer than a launch video because Demoly explores the product first.
 5. The finished video appears in the user's Library, where it can be played and downloaded.
 
