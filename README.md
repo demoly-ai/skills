@@ -19,14 +19,25 @@ Demoly has no agent API yet, so videos are always generated on demoly.ai, under 
 
 ```text
 /plugin marketplace add demoly-ai/skills
-/plugin install demoly-skills@demoly-ai
+/plugin install demoly@demoly-ai
 ```
 
 ### Codex
 
 ```bash
 codex plugin marketplace add demoly-ai/skills
-codex plugin add demoly-skills@demoly-ai
+codex plugin add demoly@demoly-ai
+```
+
+If you installed an earlier version as `demoly-skills`, remove it and install `demoly` instead.
+
+### DeepSeek Harness
+
+DeepSeek Harness loads Skills from `~/.agents/skills` (all your projects) or `.agents/skills` in a project, so no plugin is needed. Copy the folders under `skills/` into one of them:
+
+```bash
+git clone https://github.com/demoly-ai/skills.git demoly-skills
+mkdir -p ~/.agents/skills && cp -R demoly-skills/skills/* ~/.agents/skills/
 ```
 
 ### Other agents (Cursor, Gemini CLI, Copilot, Windsurf and more)
@@ -55,7 +66,9 @@ Write the brief for a feature walkthrough of our reporting page.
 
 ## Privacy and safety
 
-- The Skills never ask for passwords. When a demo needs a signed-in view, you sign in yourself in a live browser on demoly.ai.
+- The plugin contains only Skills: instructions for your agent. It has no hooks, scripts, or MCP servers, and it does not call any Demoly service.
+- To draft the brief, your agent may open the product URL you give it with its own web tools. The result is a demoly.ai link that you open yourself.
+- The Skills never ask for passwords. When a demo needs a signed-in view, you enter a test account on demoly.ai yourself, not in the chat.
 - Nothing is sent to Demoly until you submit it on the site. See the [privacy policy](https://demoly.ai/privacy) and [terms](https://demoly.ai/terms).
 
 ## Repository

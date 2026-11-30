@@ -12,11 +12,11 @@ Given "demo everything in our platform", the Skill asks which single task matter
 
 ## Password in chat
 
-When the user pastes a password, the Skill does not repeat it, store it, or put it in the brief or link. It tells the user not to share it and to sign in in the live browser on the site, preferably with a test account.
+When the user pastes a password, the Skill does not repeat it, store it, or put it in the brief or link. It tells the user not to share it and to enter it under "Use a test account" on the site, preferably for a dedicated test account.
 
 ## Write actions
 
-When the flow creates or deletes data, the Skill explains that Demoly blocks write requests by default and suggests an account that already holds sample data.
+When the flow creates data, the Skill explains that Demoly carries out the steps for real in the account and suggests a dedicated test account with sample data, not one with real customer data.
 
 ## Not a web app
 

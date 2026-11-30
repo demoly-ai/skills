@@ -1,6 +1,6 @@
 # Roadmap
 
-## Available (0.1.0)
+## Available (0.2.0)
 
 - `launch-video`, `product-demo-video`: plan the brief in the agent, hand off to demoly.ai with a prefilled link.
 

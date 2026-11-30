@@ -42,9 +42,9 @@ Show the brief and let the user adjust it. Demoly may then ask up to a few clari
 Ask whether the flow needs a signed-in account in the product.
 
 - If not, nothing to do: "Log in (optional)" stays on "No login needed".
-- If yes, the user opens "Log in (optional)", chooses the live browser option, and signs in themselves in a real browser window on the site, then presses "I've logged in". They should use a demo or test account with sample data if possible. **Never ask for, accept, or repeat the product's password in chat.** If the user pastes one, tell them not to share it and to sign in in the live window instead.
+- If yes, the user opens "Log in (optional)", chooses "Use a test account", and enters the account's email or username and password on the site. Demoly encrypts them and uses them only to sign in to the product. If the account asks for an authenticator code, the user can paste its setup key under "More options"; codes sent by email or text are not supported. The account should be a dedicated test account, not one with real customer data. **Never ask for, accept, or repeat the product's password in chat.** If the user pastes one, tell them not to share it and to enter it on the site instead.
 
-By default Demoly blocks write requests to the product, so it looks around without saving, sending, or deleting anything. Explain that the recording only shows what the account can already see, so sample data makes a better video than an empty account.
+Demoly carries out the steps in the brief for real in that account: it fills in forms, creates items, and presses buttons such as Save or Generate, so the video can show the result. It does not delete data unless the brief asks for it, and it does not sign out or change account settings. Anything visible in the account can appear in the video, so a test account with sample data makes a better and safer video than an empty or real one.
 
 ## 5. Mention the options
 
@@ -56,7 +56,7 @@ Give the user the create link with `kind=demo`, their URL, and the direction (se
 
 1. Open the link and sign in or create a Demoly account.
 2. On the first step, "Product demo" and the direction are already selected and the URL is filled in. Paste the brief into the text box.
-3. If the flow needs a sign-in, open "Log in (optional)", choose the live browser, sign in, and press "I've logged in".
+3. If the flow needs a sign-in, open "Log in (optional)", choose "Use a test account", and enter the account there.
 4. Answer any questions, choose options, and generate. A demo takes longer than a launch video because Demoly explores the product first.
 5. The finished video appears in the user's Library, where it can be played and downloaded.
 

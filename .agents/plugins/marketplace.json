@@ -5,7 +5,7 @@
   },
   "plugins": [
     {
-      "name": "demoly-skills",
+      "name": "demoly",
       "source": {
         "source": "local",
         "path": "./"
