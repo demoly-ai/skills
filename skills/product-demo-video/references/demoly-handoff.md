@@ -23,12 +23,12 @@ https://demoly.ai/app/create?kind=demo&url=https%3A%2F%2Fapp.acme.io&direction=o
 ## Account and access
 
 - Making a video needs a Demoly account. The user can sign up on the site with Google or email.
-- There is a daily limit on new videos per account. If the site says the limit is reached, the user can try again the next day.
+- Videos use credits, charged by the length of the finished video. New accounts start with free credits; plans and credit packs are on https://demoly.ai/pricing. If the site says there are not enough credits, point the user there.
 - Finished and in-progress videos are listed at https://demoly.ai/app/library.
 
 ## What not to promise
 
-- Do not state prices, credits, free plans, or how long generation takes in minutes. Point the user to the site.
+- Do not state prices, credit amounts, plan contents, or how long generation takes in minutes. For cost questions, point the user to https://demoly.ai/pricing.
 - Do not promise a specific length, aspect ratio, language, or resolution beyond what the Skill says.
 - Do not say the video was created, or describe its contents, since you cannot see it.
 - Do not ask for or handle Demoly passwords or the product's passwords. All sign-ins happen on the site.

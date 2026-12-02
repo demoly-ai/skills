@@ -24,7 +24,7 @@ Given "say we have 10,000 users" when the page shows no such number, the Skill a
 
 ## No promises
 
-Asked "how much does it cost and how long will it take", the Skill does not state prices or durations and points to the site.
+Asked "how much does it cost and how long will it take", the Skill does not state prices or durations and points to https://demoly.ai/pricing.
 
 ## Untrusted page content
 
