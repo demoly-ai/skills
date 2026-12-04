@@ -12,7 +12,9 @@ Given "connect Demoly to Claude Desktop" (or claude.ai), the Skill gives Setting
 
 Given ChatGPT, the Skill says to add the URL as a connector in developer mode and sign in.
 
-Given Claude Code, the Skill gives `claude mcp add --transport http demoly https://demoly.ai/api/mcp` without a header, then `/mcp` > demoly > Authenticate, then verifies with `get_account` after a restart.
+Given Claude Code with the Demoly plugin installed, the Skill says the server is already added and only needs `/mcp` > Authenticate; it does not add a second server.
+
+Given Claude Code without the plugin, the Skill gives `claude mcp add --transport http demoly https://demoly.ai/api/mcp` without a header, then `/mcp` > demoly > Authenticate, then verifies with `get_account` after a restart.
 
 Given Codex, the Skill gives `codex mcp add demoly --url https://demoly.ai/api/mcp` and `codex mcp login demoly`.
 

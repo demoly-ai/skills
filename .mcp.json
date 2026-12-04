@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "demoly": {
+      "type": "http",
+      "url": "https://demoly.ai/api/mcp"
+    }
+  }
+}

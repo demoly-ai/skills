@@ -116,6 +116,9 @@ def check_manifests() -> None:
         err(f"plugin names differ: {sorted(map(str, names))}")
     if codex.get("skills") != "./skills/":
         err(".codex-plugin/plugin.json must expose ./skills/")
+    mcp = load(".mcp.json")
+    if mcp.get("mcpServers") != {"demoly": {"type": "http", "url": "https://demoly.ai/api/mcp"}}:
+        err(".mcp.json must declare only the demoly http server at https://demoly.ai/api/mcp, without credentials")
 
 
 def main() -> int:

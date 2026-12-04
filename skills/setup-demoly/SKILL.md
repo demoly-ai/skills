@@ -21,7 +21,8 @@ Give the user the steps for their app:
 
 - **claude.ai or Claude Desktop**: Settings > Connectors > Add custom connector. Name it Demoly, paste the URL, then choose Connect and sign in.
 - **ChatGPT**: turn on developer mode, then add a connector with the URL and sign in when asked. Plans and workspace settings decide whether custom connectors are available.
-- **Claude Code**: run the command below, then run `/mcp` in Claude Code, select `demoly` and choose Authenticate.
+- **Claude Code with the Demoly plugin installed**: the plugin already adds the server. Run `/mcp`, select the Demoly server (listed as `plugin:demoly:demoly`) and choose Authenticate. Do not add a second server.
+- **Claude Code without the plugin**: run the command below, then run `/mcp`, select `demoly` and choose Authenticate.
 
   ```bash
   claude mcp add --transport http demoly https://demoly.ai/api/mcp
@@ -46,7 +47,7 @@ You may run the Claude Code or Codex command for the user if they ask; the brows
 
 **Never ask the user to paste the key into the chat, and do not repeat, store or log it.** If they paste it anyway, tell them to revoke that key on the same page and create a new one, because the chat transcript now contains it. Do not write the key into project files or commit it.
 
-Then add the server with the key as a Bearer token:
+Then add the server with the key as a Bearer token. In Claude Code with the Demoly plugin installed, the plugin's server stays unauthenticated; the user can turn it off in `/mcp` so the tools are not listed twice.
 
 Claude Code (in a terminal where `DEMOLY_API_KEY` is set):
 
