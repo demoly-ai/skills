@@ -8,10 +8,14 @@ Official Agent Skills from [Demoly](https://demoly.ai/). Give your AI agent a pr
 | --- | --- |
 | [`launch-video`](skills/launch-video/SKILL.md) | A narrated launch or promo video built from your product's website: launches, landing pages, social posts. |
 | [`product-demo-video`](skills/product-demo-video/SKILL.md) | A narrated walkthrough recorded in your real web app, optionally signed in: feature tours, onboarding, sales demos. |
+| [`setup-demoly`](skills/setup-demoly/SKILL.md) | Connect your agent to Demoly with an API key, so it can generate videos and check their progress from the chat. |
 
-Your agent reads your product page, drafts the brief with you (audience, what to lead with, which flow to show), and gives you a Demoly link with the product URL and video type already filled in. You paste the brief, pick options, and Demoly makes the video.
+Your agent reads your product page and drafts the brief with you (audience, what to lead with, which flow to show). Then:
 
-Demoly has no agent API yet, so videos are always generated on demoly.ai, under your own account.
+- If your agent is connected to Demoly (run `setup-demoly` once), it shows you the plan and the credit estimate, starts the video when you agree, and gives you the download link when it is ready.
+- If not, it gives you a Demoly link with the product URL and video type already filled in. You paste the brief, pick options, and Demoly makes the video.
+
+Either way the video is made under your own Demoly account and appears in your Library.
 
 ## Install
 
@@ -64,12 +68,17 @@ Plan a demo video that shows how a new user sets up their first project in our a
 Write the brief for a feature walkthrough of our reporting page.
 ```
 
+```text
+Set up Demoly so you can make the video for me.
+```
+
 ## Privacy and safety
 
-- The plugin contains only Skills: instructions for your agent. It has no hooks, scripts, or MCP servers, and it does not call any Demoly service.
-- To draft the brief, your agent may open the product URL you give it with its own web tools. The result is a demoly.ai link that you open yourself.
+- The plugin contains only Skills: instructions for your agent. It has no hooks or scripts and does not bundle an MCP server. Your agent calls Demoly only if you connect the Demoly MCP server with `setup-demoly`.
+- To draft the brief, your agent may open the product URL you give it with its own web tools.
+- With the Demoly tools connected, your agent asks before starting a video, because a video spends credits. Your API key stays in an environment variable on your machine; never paste it into the chat. Create a read-only key if you only want your agent to list videos.
 - The Skills never ask for passwords. When a demo needs a signed-in view, you enter a test account on demoly.ai yourself, not in the chat.
-- Nothing is sent to Demoly until you submit it on the site. See the [privacy policy](https://demoly.ai/privacy) and [terms](https://demoly.ai/terms).
+- Without the Demoly tools, nothing is sent to Demoly until you submit it on the site. See the [privacy policy](https://demoly.ai/privacy) and [terms](https://demoly.ai/terms).
 
 ## Repository
 

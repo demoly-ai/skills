@@ -5,9 +5,9 @@ description: Plan a narrated product demo video with Demoly (demoly.ai), which e
 
 # Product Demo Video
 
-Demoly makes a narrated demo video by using the product itself: it opens the web app in a cloud browser, explores the flows the brief asks for, records the actions, then writes the narration and renders an MP4. Your job is to prepare a focused brief with the user and hand it to Demoly's create page. You do not record or render anything yourself, and Demoly has no API for agents yet, so generation always happens on demoly.ai.
+Demoly makes a narrated demo video by using the product itself: it opens the web app in a cloud browser, explores the flows the brief asks for, records the actions, then writes the narration and renders an MP4. Your job is to prepare a focused brief with the user and hand it to Demoly's create page. You do not record or render anything yourself: Demoly generates the video, either through the Demoly tools if they are connected or on demoly.ai through a create link.
 
-Read [Demoly handoff](references/demoly-handoff.md) before giving the user a link. It covers the URL format, accounts, limits, and what not to promise.
+Read [Demoly handoff](references/demoly-handoff.md) before generating or giving the user a link. It covers the Demoly tools, the URL format, accounts, limits, and what not to promise.
 
 ## 1. Get the product URL
 
@@ -50,9 +50,11 @@ Demoly carries out the steps in the brief for real in that account: it fills in 
 
 On the Customize step the user can choose the voice, captions on or off, an intro and outro, and a style (Blue Professional by default, or another named style such as Bold Poster or Capsule). The style sets the colors, the title cards and the cover; the product itself is shown as it is, and colors follow the product's page when it has its own. The video is landscape (16:9) and aims for about a minute. Do not promise other formats or lengths.
 
-## 6. Hand off
+## 6. Generate or hand off
 
-Give the user the create link with `kind=demo`, their URL, and the direction (see the handoff reference), the brief in a copyable block, and these steps:
+If the Demoly tools are available, follow "Generate with the Demoly tools" in the handoff reference with `kind: demo` and the direction, then stop after reporting the result. If the flow needs a sign-in, the user adds the test account on the project page (`web_url` from `plan_video`) before you call `start_video`.
+
+Otherwise, give the user the create link with `kind=demo`, their URL, and the direction (see the handoff reference), the brief in a copyable block, and these steps:
 
 1. Open the link and sign in or create a Demoly account.
 2. On the first step, "Product demo" and the direction are already selected and the URL is filled in. Paste the brief into the text box.

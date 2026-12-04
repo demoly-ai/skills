@@ -13,7 +13,8 @@ SKILLS_DIR = ROOT / "skills"
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 LINK_PATTERN = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 SHARED_REFERENCES = ["references/demoly-handoff.md"]
-SITE_ROUTES = {"/", "/app/create", "/app/library", "/contact-us", "/privacy", "/terms", "/login", "/signup", "/pricing"}
+SITE_ROUTES = {"/", "/app/create", "/app/library", "/app/settings/api", "/api/mcp", "/contact-us", "/privacy",
+               "/terms", "/login", "/signup", "/pricing"}
 SITE_URL = re.compile(r"https://demoly\.ai((?:/[a-z-]+)+/?)?")
 
 errors: list[str] = []

@@ -5,9 +5,9 @@ description: Plan a narrated launch or promo video for a software product with D
 
 # Launch Video
 
-Demoly makes a narrated launch video from a product's public website: it reads the page, writes the script, picks a visual style, adds voice-over, music and captions, and renders an MP4. Your job is to prepare a strong brief with the user and hand it to Demoly's create page. You do not render the video yourself, and Demoly has no API for agents yet, so generation always happens on demoly.ai.
+Demoly makes a narrated launch video from a product's public website: it reads the page, writes the script, picks a visual style, adds voice-over, music and captions, and renders an MP4. Your job is to prepare a strong brief with the user and hand it to Demoly's create page. You do not render the video yourself: Demoly generates it, either through the Demoly tools if they are connected or on demoly.ai through a create link.
 
-Read [Demoly handoff](references/demoly-handoff.md) before giving the user a link. It covers the URL format, accounts, limits, and what not to promise.
+Read [Demoly handoff](references/demoly-handoff.md) before generating or giving the user a link. It covers the URL format, accounts, limits, and what not to promise.
 
 ## 1. Get the product URL
 
@@ -38,9 +38,11 @@ On the Customize step the user can choose, all optional:
 
 Blue Professional is preselected; suggest another style only when the user describes a look. The video is landscape (16:9) and aims for about a minute. Do not promise other formats or lengths.
 
-## 4. Hand off
+## 4. Generate or hand off
 
-Give the user the create link with `kind=launch` and their URL (see the handoff reference), the brief in a copyable block, and these steps:
+If the Demoly tools are available, follow "Generate with the Demoly tools" in the handoff reference with `kind: launch` (no direction), then stop after reporting the result.
+
+Otherwise, give the user the create link with `kind=launch` and their URL (see the handoff reference), the brief in a copyable block, and these steps:
 
 1. Open the link and sign in or create a Demoly account.
 2. On the first step, "Launch video" is already selected and the URL is filled in. Paste the brief into the text box.

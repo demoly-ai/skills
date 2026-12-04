@@ -10,8 +10,8 @@
     {
       "name": "demoly",
       "source": "./",
-      "description": "Plan launch videos and product demo videos with Demoly, then hand them off to demoly.ai to generate.",
-      "version": "0.2.0",
+      "description": "Plan launch videos and product demo videos with Demoly, then generate them through the Demoly MCP server or hand them off to demoly.ai.",
+      "version": "0.3.0",
       "author": {
         "name": "Demoly"
       },

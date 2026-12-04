@@ -1,7 +1,7 @@
 {
   "name": "demoly",
-  "version": "0.2.0",
-  "description": "Plan launch videos and product demo videos with Demoly, then hand them off to demoly.ai to generate.",
+  "version": "0.3.0",
+  "description": "Plan launch videos and product demo videos with Demoly, then generate them through the Demoly MCP server or hand them off to demoly.ai.",
   "author": {
     "name": "Demoly",
     "url": "https://demoly.ai/"
@@ -14,7 +14,7 @@
   "interface": {
     "displayName": "Demoly",
     "shortDescription": "Plan launch and product demo videos for your product.",
-    "longDescription": "Turn a product URL into a launch video or a product demo video: the Skills write the brief with you and open Demoly with it filled in.",
+    "longDescription": "Turn a product URL into a launch video or a product demo video: the Skills write the brief with you, then generate the video through the Demoly MCP server once connected, or open Demoly with it filled in.",
     "developerName": "Demoly",
     "category": "Productivity",
     "capabilities": ["Read"],
