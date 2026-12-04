@@ -1,6 +1,6 @@
 {
   "name": "demoly",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Plan launch videos and product demo videos with Demoly, then generate them through the Demoly MCP server or hand them off to demoly.ai.",
   "author": {
     "name": "Demoly",

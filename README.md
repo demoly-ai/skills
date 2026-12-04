@@ -8,7 +8,7 @@ Official Agent Skills from [Demoly](https://demoly.ai/). Give your AI agent a pr
 | --- | --- |
 | [`launch-video`](skills/launch-video/SKILL.md) | A narrated launch or promo video built from your product's website: launches, landing pages, social posts. |
 | [`product-demo-video`](skills/product-demo-video/SKILL.md) | A narrated walkthrough recorded in your real web app, optionally signed in: feature tours, onboarding, sales demos. |
-| [`setup-demoly`](skills/setup-demoly/SKILL.md) | Connect your agent to Demoly with an API key, so it can generate videos and check their progress from the chat. |
+| [`setup-demoly`](skills/setup-demoly/SKILL.md) | Connect your agent to Demoly by signing in with your Demoly account (or with an API key), so it can generate videos and check their progress from the chat. |
 
 Your agent reads your product page and drafts the brief with you (audience, what to lead with, which flow to show). Then:
 
@@ -76,7 +76,7 @@ Set up Demoly so you can make the video for me.
 
 - The plugin contains only Skills: instructions for your agent. It has no hooks or scripts and does not bundle an MCP server. Your agent calls Demoly only if you connect the Demoly MCP server with `setup-demoly`.
 - To draft the brief, your agent may open the product URL you give it with its own web tools.
-- With the Demoly tools connected, your agent asks before starting a video, because a video spends credits. Your API key stays in an environment variable on your machine; never paste it into the chat. Create a read-only key if you only want your agent to list videos.
+- With the Demoly tools connected, your agent asks before starting a video, because a video spends credits. Connecting by sign-in shows you on demoly.ai what the app may do, and you can disconnect it any time in Settings > API. If you use an API key instead, it stays in an environment variable on your machine; never paste it into the chat. Create a read-only key if you only want your agent to list videos.
 - The Skills never ask for passwords. When a demo needs a signed-in view, you enter a test account on demoly.ai yourself, not in the chat.
 - Without the Demoly tools, nothing is sent to Demoly until you submit it on the site. See the [privacy policy](https://demoly.ai/privacy) and [terms](https://demoly.ai/terms).
 
