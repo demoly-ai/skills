@@ -28,7 +28,8 @@ Give the user the steps for their app:
   claude mcp add --transport http demoly https://demoly.ai/api/mcp
   ```
 
-- **Codex**:
+- **Codex with the Demoly plugin installed**: the plugin already adds a server named `demoly`. Run `codex mcp login demoly` and sign in. Do not add a second server.
+- **Codex without the plugin**:
 
   ```bash
   codex mcp add demoly --url https://demoly.ai/api/mcp
@@ -47,7 +48,7 @@ You may run the Claude Code or Codex command for the user if they ask; the brows
 
 **Never ask the user to paste the key into the chat, and do not repeat, store or log it.** If they paste it anyway, tell them to revoke that key on the same page and create a new one, because the chat transcript now contains it. Do not write the key into project files or commit it.
 
-Then add the server with the key as a Bearer token. In Claude Code with the Demoly plugin installed, the plugin's server stays unauthenticated; the user can turn it off in `/mcp` so the tools are not listed twice.
+Then add the server with the key as a Bearer token. With the Demoly plugin installed, its server stays unauthenticated; in Claude Code the user can turn it off in `/mcp`, and in Codex they can use the plugin's `demoly` server name for the block below instead of adding another, so the tools are not listed twice.
 
 Claude Code (in a terminal where `DEMOLY_API_KEY` is set):
 

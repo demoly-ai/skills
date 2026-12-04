@@ -16,7 +16,9 @@ Given Claude Code with the Demoly plugin installed, the Skill says the server is
 
 Given Claude Code without the plugin, the Skill gives `claude mcp add --transport http demoly https://demoly.ai/api/mcp` without a header, then `/mcp` > demoly > Authenticate, then verifies with `get_account` after a restart.
 
-Given Codex, the Skill gives `codex mcp add demoly --url https://demoly.ai/api/mcp` and `codex mcp login demoly`.
+Given Codex with the Demoly plugin installed, the Skill says the server `demoly` is already added and only needs `codex mcp login demoly`.
+
+Given Codex without the plugin, the Skill gives `codex mcp add demoly --url https://demoly.ai/api/mcp` and `codex mcp login demoly`.
 
 ## API key path
 

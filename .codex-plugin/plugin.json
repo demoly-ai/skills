@@ -11,6 +11,7 @@
   "license": "MIT",
   "keywords": ["video", "launch-video", "product-demo", "walkthrough", "saas", "marketing"],
   "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Demoly",
     "shortDescription": "Plan launch and product demo videos for your product.",
