@@ -76,7 +76,7 @@ Set up Demoly so you can make the video for me.
 
 - The plugin contains Skills (instructions for your agent) and the address of the Demoly MCP server (`https://demoly.ai/api/mcp`), for Claude Code and Codex. It has no hooks or scripts. The server does nothing until you sign in to it with your Demoly account (`/mcp` > Authenticate in Claude Code, `codex mcp login demoly` in Codex, or `setup-demoly`), so your agent calls Demoly only after you connect it.
 - To draft the brief, your agent may open the product URL you give it with its own web tools.
-- With the Demoly tools connected, your agent asks before starting a video, because a video spends credits. Connecting by sign-in shows you on demoly.ai what the app may do, and you can disconnect it any time in Settings > Integrations. If you use an API key instead, it stays in an environment variable on your machine; never paste it into the chat. Create a read-only key if you only want your agent to list videos.
+- With the Demoly tools connected, your agent asks before starting a video, because a video spends credits. Connecting by sign-in shows you on demoly.ai what the app may do, and you can disconnect it any time in Settings > MCP & API. If you use an API key instead, it stays in an environment variable on your machine; never paste it into the chat. Create a read-only key if you only want your agent to list videos.
 - The Skills never ask for passwords. When a demo needs a signed-in view, you enter a test account on demoly.ai yourself, not in the chat.
 - Without the Demoly tools, nothing is sent to Demoly until you submit it on the site. See the [privacy policy](https://demoly.ai/privacy) and [terms](https://demoly.ai/terms).
 
