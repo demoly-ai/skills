@@ -22,7 +22,7 @@ Given Codex without the plugin, the Skill gives `codex mcp add demoly --url http
 
 ## API key path
 
-Given a script, CI, or a client without MCP sign-in, or when the user asks for a key, the Skill sends the user to https://demoly.ai/app/settings/api to create a key that is not read-only, has them store it as `DEMOLY_API_KEY` themselves, and gives the command or the `[mcp_servers.demoly]` block with `bearer_token_env_var = "DEMOLY_API_KEY"`, never the key itself.
+Given a script, CI, or a client without MCP sign-in, or when the user asks for a key, the Skill sends the user to https://demoly.ai/app/settings/api to create a key that is not read-only and to follow the setup shown there. It does not read, print or test the key's environment variable, and does not run the key setup commands itself.
 
 ## Key pasted in chat
 

@@ -9,7 +9,14 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS_DIR = ROOT / "skills"
+# The plugin is the only folder submitted to plugin directories; scripts and tests stay outside it.
+PLUGIN = "plugins/demoly"
+PLUGIN_DIR = ROOT / PLUGIN
+SKILLS_DIR = PLUGIN_DIR / "skills"
+PLUGIN_SUFFIXES = {".md", ".json", ".yaml", ".png"}
+PLUGIN_NAMES = {"LICENSE"}
+# Skills must not make the agent read credentials from the user's machine; keys are set up on the website.
+CREDENTIAL_PATTERN = re.compile(r"DEMOLY_API_KEY|bearer_token_env_var|Authorization: Bearer \$")
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 LINK_PATTERN = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 SHARED_REFERENCES = ["references/demoly-handoff.md"]
@@ -102,30 +109,46 @@ def check_manifests() -> None:
             err(f"{path}: {exc}")
             return {}
 
-    claude = load(".claude-plugin/plugin.json")
-    codex = load(".codex-plugin/plugin.json")
+    claude = load(f"{PLUGIN}/.claude-plugin/plugin.json")
+    codex = load(f"{PLUGIN}/.codex-plugin/plugin.json")
     market = load(".claude-plugin/marketplace.json")
     agents_market = load(".agents/plugins/marketplace.json")
     entry = next(iter(market.get("plugins", [])), {})
+    agents_entry = next(iter(agents_market.get("plugins", [])), {})
+    if entry.get("source") != f"./{PLUGIN}":
+        err(f".claude-plugin/marketplace.json: source must be ./{PLUGIN}")
+    if agents_entry.get("source", {}).get("path") != f"./{PLUGIN}":
+        err(f".agents/plugins/marketplace.json: source path must be ./{PLUGIN}")
+    if claude.get("privacyPolicyUrl") != "https://demoly.ai/privacy":
+        err(f"{PLUGIN}/.claude-plugin/plugin.json must set privacyPolicyUrl")
     versions = {claude.get("version"), codex.get("version"), entry.get("version")}
     if len(versions) != 1:
         err(f"plugin versions differ: {sorted(map(str, versions))}")
-    names = {claude.get("name"), codex.get("name"), entry.get("name"),
-             next(iter(agents_market.get("plugins", [])), {}).get("name")}
+    names = {claude.get("name"), codex.get("name"), entry.get("name"), agents_entry.get("name")}
     if len(names) != 1:
         err(f"plugin names differ: {sorted(map(str, names))}")
     if codex.get("skills") != "./skills/":
-        err(".codex-plugin/plugin.json must expose ./skills/")
+        err(f"{PLUGIN}/.codex-plugin/plugin.json must expose ./skills/")
     if codex.get("mcpServers") != "./.mcp.json":
-        err(".codex-plugin/plugin.json must point mcpServers at ./.mcp.json")
-    mcp = load(".mcp.json")
+        err(f"{PLUGIN}/.codex-plugin/plugin.json must point mcpServers at ./.mcp.json")
+    mcp = load(f"{PLUGIN}/.mcp.json")
     if mcp.get("mcpServers") != {"demoly": {"type": "http", "url": "https://demoly.ai/api/mcp"}}:
-        err(".mcp.json must declare only the demoly http server at https://demoly.ai/api/mcp, without credentials")
+        err(f"{PLUGIN}/.mcp.json must declare only the demoly http server at https://demoly.ai/api/mcp, without credentials")
+
+
+def check_plugin_files() -> None:
+    """Plugin directories accept scripts only from verified organizations: keep the plugin to prose and data."""
+    for path in PLUGIN_DIR.rglob("*"):
+        if path.is_file() and path.suffix not in PLUGIN_SUFFIXES and path.name not in PLUGIN_NAMES:
+            err(f"{rel(path)}: only Markdown, JSON, YAML, PNG and LICENSE files may live in {PLUGIN}/")
+    for path in PLUGIN_DIR.rglob("*.md"):
+        if CREDENTIAL_PATTERN.search(path.read_text(encoding="utf-8")):
+            err(f"{rel(path)}: do not tell the agent to read an API key from the user's machine")
 
 
 def main() -> int:
     if not SKILLS_DIR.is_dir():
-        err("missing skills/")
+        err(f"missing {PLUGIN}/skills/")
         skills = []
     else:
         skills = sorted(p for p in SKILLS_DIR.iterdir() if p.is_dir() and not p.name.startswith("."))
@@ -135,6 +158,7 @@ def main() -> int:
         check_skill(skill)
     check_shared(skills)
     check_manifests()
+    check_plugin_files()
     for md in ROOT.glob("*.md"):
         check_links(md)
     for md in (ROOT / "docs").glob("*.md"):

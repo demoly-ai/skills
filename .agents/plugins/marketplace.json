@@ -8,7 +8,7 @@
       "name": "demoly",
       "source": {
         "source": "local",
-        "path": "./"
+        "path": "./plugins/demoly"
       },
       "policy": {
         "installation": "AVAILABLE",

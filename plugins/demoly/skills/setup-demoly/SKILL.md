@@ -1,6 +1,6 @@
 ---
 name: setup-demoly
-description: Connect an AI agent to Demoly (demoly.ai) so it can create launch videos and product demo videos directly, through Demoly's MCP server. Signs in with the user's Demoly account (OAuth) in claude.ai, Claude Desktop, ChatGPT, Claude Code and Codex, or uses a Demoly API key where sign-in is not available. Use when the user wants to connect, set up, install, or configure Demoly in an AI app or MCP client, add a Demoly API key, or fix a Demoly connection that fails with 401 or 403.
+description: Connect an AI agent to Demoly (demoly.ai) so it can create launch videos and product demo videos directly, through Demoly's MCP server. Signs in with the user's Demoly account (OAuth) in claude.ai, Claude Desktop, ChatGPT, Claude Code and Codex, or points to the Demoly API key setup where sign-in is not available. Use when the user wants to connect, set up, install, or configure Demoly in an AI app or MCP client, or fix a Demoly connection that fails with 401 or 403.
 ---
 
 # Set up Demoly
@@ -42,29 +42,11 @@ You may run the Claude Code or Codex command for the user if they ask; the brows
 
 ## 3. Connect with an API key (scripts, CI, clients without sign-in)
 
-1. The user signs in at https://demoly.ai, opens https://demoly.ai/app/settings/api and chooses "Create API key". They name it after the tool and computer it is for and leave "Read only" off (a read-only key cannot create videos).
-2. They copy the key. It starts with `dy_sk_` and is shown only once.
-3. They set `DEMOLY_API_KEY` in their own shell profile (for example `export DEMOLY_API_KEY=...` in `~/.zshrc` or `~/.bashrc`) and open a new terminal. Give them the line with a placeholder; let them paste the key themselves.
+Some clients cannot sign in. For those the user creates an API key at https://demoly.ai/app/settings/api ("Create API key", with "Read only" off, since a read-only key cannot create videos). That page shows the setup for Claude Code and Codex, with the key kept in an environment variable on their machine; other clients send it as the header `Authorization: Bearer YOUR_API_KEY`, read from the client's own secret or environment setting. Send the user there and let them follow it themselves.
 
-**Never ask the user to paste the key into the chat, and do not repeat, store or log it.** If they paste it anyway, tell them to revoke that key on the same page and create a new one, because the chat transcript now contains it. Do not write the key into project files or commit it.
+Do not set up the key for them: do not read, print or test the variable, and do not run the setup commands. **Never ask the user to paste the key into the chat, and do not repeat, store or log it.** If they paste it anyway, tell them to revoke that key on the same page and create a new one, because the chat transcript now contains it.
 
-Then add the server with the key as a Bearer token. With the Demoly plugin installed, its server stays unauthenticated; in Claude Code the user can turn it off in `/mcp`, and in Codex they can use the plugin's `demoly` server name for the block below instead of adding another, so the tools are not listed twice.
-
-Claude Code (in a terminal where `DEMOLY_API_KEY` is set):
-
-```bash
-claude mcp add --transport http demoly https://demoly.ai/api/mcp --header "Authorization: Bearer $DEMOLY_API_KEY"
-```
-
-Codex, in `~/.codex/config.toml`:
-
-```toml
-[mcp_servers.demoly]
-url = "https://demoly.ai/api/mcp"
-bearer_token_env_var = "DEMOLY_API_KEY"
-```
-
-Other clients: the header `Authorization: Bearer <key>`, using the client's own way of reading an environment variable where it has one. Never put the literal key in a command.
+With the Demoly plugin installed, its server stays unauthenticated next to the key-based one; in Claude Code the user can turn it off in `/mcp`, so the tools are not listed twice.
 
 ## 4. Restart and verify
 
@@ -76,7 +58,7 @@ Most agents pick up a new MCP server only in a new session. Ask the user to rest
 | --- | --- |
 | The app says it can't reach the server, or asks to sign in again | The sign-in was not finished, was denied, or the app was disconnected in Demoly's settings. Connect again and choose Allow. |
 | The Demoly page says "Can't connect this app" | The sign-in link expired or was already used. Start again from the app. |
-| 401 `UNAUTHORIZED` with an API key | The key is wrong, revoked, or the variable was empty when the server was added. Check `echo ${DEMOLY_API_KEY:0:6}` prints `dy_sk_`, create a new key if needed, add the server again. |
+| 401 `UNAUTHORIZED` with an API key | The key is wrong or revoked, or the environment variable was empty when the server was added. The user creates a new key and adds the server again, following https://demoly.ai/app/settings/api. |
 | 403 `API_KEY_REQUIRED` | A website login token was used instead of an API key or sign-in. Connect by signing in, or use a `dy_sk_` key. |
 | 403 `INSUFFICIENT_SCOPE` | The key is read-only, or the app was not given permission to create videos. Create a key with "Read only" off, or disconnect the app and connect again. |
 | 402 `INSUFFICIENT_CREDITS` | Not enough credits. Point the user to https://demoly.ai/pricing. |

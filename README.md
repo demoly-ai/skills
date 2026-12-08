@@ -6,9 +6,9 @@ Official Agent Skills from [Demoly](https://demoly.ai/). Give your AI agent a pr
 
 | Skill | Use it for |
 | --- | --- |
-| [`launch-video`](skills/launch-video/SKILL.md) | A narrated launch or promo video built from your product's website: launches, landing pages, social posts. |
-| [`product-demo-video`](skills/product-demo-video/SKILL.md) | A narrated walkthrough recorded in your real web app, optionally signed in: feature tours, onboarding, sales demos. |
-| [`setup-demoly`](skills/setup-demoly/SKILL.md) | Connect your agent to Demoly by signing in with your Demoly account (or with an API key), so it can generate videos and check their progress from the chat. |
+| [`launch-video`](plugins/demoly/skills/launch-video/SKILL.md) | A narrated launch or promo video built from your product's website: launches, landing pages, social posts. |
+| [`product-demo-video`](plugins/demoly/skills/product-demo-video/SKILL.md) | A narrated walkthrough recorded in your real web app, optionally signed in: feature tours, onboarding, sales demos. |
+| [`setup-demoly`](plugins/demoly/skills/setup-demoly/SKILL.md) | Connect your agent to Demoly by signing in with your Demoly account (or with an API key), so it can generate videos and check their progress from the chat. |
 
 Your agent reads your product page and drafts the brief with you (audience, what to lead with, which flow to show). Then:
 
@@ -37,11 +37,11 @@ If you installed an earlier version as `demoly-skills`, remove it and install `d
 
 ### DeepSeek Harness
 
-DeepSeek Harness loads Skills from `~/.agents/skills` (all your projects) or `.agents/skills` in a project, so no plugin is needed. Copy the folders under `skills/` into one of them:
+DeepSeek Harness loads Skills from `~/.agents/skills` (all your projects) or `.agents/skills` in a project, so no plugin is needed. Copy the folders under `plugins/demoly/skills/` into one of them:
 
 ```bash
 git clone https://github.com/demoly-ai/skills.git demoly-skills
-mkdir -p ~/.agents/skills && cp -R demoly-skills/skills/* ~/.agents/skills/
+mkdir -p ~/.agents/skills && cp -R demoly-skills/plugins/demoly/skills/* ~/.agents/skills/
 ```
 
 ### Other agents (Cursor, Gemini CLI, Copilot, Windsurf and more)
@@ -52,7 +52,7 @@ With the [Skills CLI](https://github.com/vercel-labs/skills):
 npx skills add demoly-ai/skills
 ```
 
-Or copy the folders under `skills/` into your agent's Skills directory, for example `~/.claude/skills/` or `~/.agents/skills/`.
+Or copy the folders under `plugins/demoly/skills/` into your agent's Skills directory, for example `~/.claude/skills/` or `~/.agents/skills/`.
 
 ## Just ask
 
@@ -76,12 +76,13 @@ Set up Demoly so you can make the video for me.
 
 - The plugin contains Skills (instructions for your agent) and the address of the Demoly MCP server (`https://demoly.ai/api/mcp`), for Claude Code and Codex. It has no hooks or scripts. The server does nothing until you sign in to it with your Demoly account (`/mcp` > Authenticate in Claude Code, `codex mcp login demoly` in Codex, or `setup-demoly`), so your agent calls Demoly only after you connect it.
 - To draft the brief, your agent may open the product URL you give it with its own web tools.
-- With the Demoly tools connected, your agent asks before starting a video, because a video spends credits. Connecting by sign-in shows you on demoly.ai what the app may do, and you can disconnect it any time in Settings > MCP & API. If you use an API key instead, it stays in an environment variable on your machine; never paste it into the chat. Create a read-only key if you only want your agent to list videos.
+- With the Demoly tools connected, your agent asks before starting a video, because a video spends credits. Connecting by sign-in shows you on demoly.ai what the app may do, and you can disconnect it any time in Settings > MCP & API. If you use an API key instead (set up on Settings > MCP & API), it stays in an environment variable on your machine and your agent does not read it; never paste it into the chat. Create a read-only key if you only want your agent to list videos.
 - The Skills never ask for passwords. When a demo needs a signed-in view, you enter a test account on demoly.ai yourself, not in the chat.
 - Without the Demoly tools, nothing is sent to Demoly until you submit it on the site. See the [privacy policy](https://demoly.ai/privacy) and [terms](https://demoly.ai/terms).
 
 ## Repository
 
+- The plugin lives in [`plugins/demoly/`](plugins/demoly/); that folder is what plugin directories receive. Validation scripts and behavior cases stay outside it.
 - [Architecture](docs/ARCHITECTURE.md): layout and rules for adding Skills.
 - [Roadmap](ROADMAP.md).
 - Validate before committing: `python3 scripts/validate_repository.py`.

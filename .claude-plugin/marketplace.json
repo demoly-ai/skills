@@ -9,9 +9,9 @@
   "plugins": [
     {
       "name": "demoly",
-      "source": "./",
+      "source": "./plugins/demoly",
       "description": "Plan launch videos and product demo videos with Demoly, then generate them through the Demoly MCP server or hand them off to demoly.ai.",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "author": {
         "name": "Demoly"
       },
