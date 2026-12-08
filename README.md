@@ -6,7 +6,7 @@ Official Agent Skills from [Demoly](https://demoly.ai/). Give your AI agent a pr
 
 | Skill | Use it for |
 | --- | --- |
-| [`launch-video`](skills/launch-video/SKILL.md) | A narrated launch or promo video built from your product's website: launches, landing pages, social posts. |
+| [`launch-video`](skills/launch-video/SKILL.md) | A launch or promo video built from your product's website: launches, landing pages, social posts. |
 | [`product-demo-video`](skills/product-demo-video/SKILL.md) | A narrated walkthrough recorded in your real web app, optionally signed in: feature tours, onboarding, sales demos. |
 | [`setup-demoly`](skills/setup-demoly/SKILL.md) | Connect your agent to Demoly by signing in with your Demoly account (or with an API key), so it can generate videos and check their progress from the chat. |
 

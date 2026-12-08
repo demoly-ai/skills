@@ -1,11 +1,11 @@
 ---
 name: launch-video
-description: Plan a narrated launch or promo video for a software product with Demoly (demoly.ai), which turns the product's website into a finished video. Use when the user wants a launch video, promo video, product announcement video, explainer, or a short video introducing their product, startup, SaaS, or website for a launch, landing page, Product Hunt, or social post. Not for walking through the signed-in product step by step (use product-demo-video) or for editing existing footage.
+description: Plan a launch or promo video for a software product with Demoly (demoly.ai), which turns the product's website into a finished video. Use when the user wants a launch video, promo video, product announcement video, explainer, or a short video introducing their product, startup, SaaS, or website for a launch, landing page, Product Hunt, or social post. Not for walking through the signed-in product step by step (use product-demo-video) or for editing existing footage.
 ---
 
 # Launch Video
 
-Demoly makes a narrated launch video from a product's public website: it reads the page, writes the script, picks a visual style, adds voice-over, music and captions, and renders an MP4. Your job is to prepare a strong brief with the user and hand it to Demoly's create page. You do not render the video yourself: Demoly generates it, either through the Demoly tools if they are connected or on demoly.ai through a create link.
+Demoly makes a launch video from a product's public website: it reads the page, rebuilds the product's real screens in the product's own brand, writes the on-screen story, adds music, and renders an MP4. Your job is to prepare a strong brief with the user and hand it to Demoly's create page. You do not render the video yourself: Demoly generates it, either through the Demoly tools if they are connected or on demoly.ai through a create link.
 
 Read [Demoly handoff](references/demoly-handoff.md) before generating or giving the user a link. It covers the URL format, accounts, limits, and what not to promise.
 
@@ -33,10 +33,10 @@ See [examples](references/briefs.md) for well-formed briefs.
 
 On the Customize step the user can choose, all optional:
 
-- Style: one of the named styles, such as Blue Professional (the default), Bold Poster, or Capsule. Colors follow the product's page when it has its own.
-- Voice, background music on or off, and captions on or off. The video always ends on a closing card.
+- Voiceover: off by default, so the video tells its story with on-screen text and music. Turning it on adds a narrator, with a choice of voice and captions on or off.
+- Background music on or off. The video always ends on a closing card with the product's logo.
 
-Blue Professional is preselected; suggest another style only when the user describes a look. The video is landscape (16:9) and aims for about a minute. Do not promise other formats or lengths.
+There is no style to pick: the video takes its colors, fonts and logo from the product's own site. The video is landscape (16:9) and runs about 20 to 45 seconds. Do not promise other formats or lengths.
 
 ## 4. Generate or hand off
 

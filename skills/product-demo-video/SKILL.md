@@ -48,7 +48,7 @@ Demoly carries out the steps in the brief for real in that account: it fills in 
 
 ## 5. Mention the options
 
-On the Customize step the user can choose the voice, captions on or off, an intro and outro, and a style (Blue Professional by default, or another named style such as Bold Poster or Capsule). The style sets the colors, the title cards and the cover; the product itself is shown as it is, and colors follow the product's page when it has its own. The video is landscape (16:9) and aims for about a minute. Do not promise other formats or lengths.
+On the Customize step the user can choose the voice, captions on or off, and an intro and outro. There is no style to pick: the title cards and the cover take the product's own colors and fonts, the closing card carries its logo, and the product itself is shown as it is. The video is landscape (16:9) and aims for about a minute. Do not promise other formats or lengths.
 
 ## 6. Generate or hand off
 
