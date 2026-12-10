@@ -33,7 +33,8 @@ See [examples](references/briefs.md) for well-formed briefs.
 
 On the Customize step the user can choose, all optional:
 
-- Style: one of the named styles, such as Blue Professional (the default), Bold Poster, or Capsule. Colors follow the product's page when it has its own.
+- Brand: the brand for the product's site (logo, colors and fonts), read from the site the first time and kept under Brand Kit in Demoly. The video uses its colors and fonts and ends on its logo. The user can pick another of their brands or No brand.
+- Style: one of the named styles, such as Blue Professional (the default), Bold Poster, or Capsule. Colors follow the brand, or the product's page when it has its own.
 - Voice, background music on or off, and captions on or off. The video always ends on a closing card.
 
 Blue Professional is preselected; suggest another style only when the user describes a look. The video is landscape (16:9) and aims for about a minute. Do not promise other formats or lengths.
