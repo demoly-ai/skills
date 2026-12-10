@@ -41,10 +41,10 @@ Show the brief and let the user adjust it. Demoly may then ask up to a few clari
 
 Ask whether the flow needs a signed-in account in the product.
 
-- If not, nothing to do: "Log in (optional)" stays on "No login needed".
-- If yes, the user opens "Log in (optional)", chooses "Use a test account", and enters the account's email or username and password on the site. Demoly encrypts them and uses them only to sign in to the product. If the account asks for an authenticator code, the user can paste its setup key under "More options"; codes sent by email or text are not supported. The account should be a dedicated test account, not one with real customer data. **Never ask for, accept, or repeat the product's password in chat.** If the user pastes one, tell them not to share it and to enter it on the site instead.
+- If not, nothing to do: Demoly films the product's public pages.
+- If yes, the user records the flow themselves with the Demoly browser extension for Chrome or Edge (https://demoly.ai/demoly-extension). They sign in to their product in their own browser as usual, record the steps, and choose "Create video" in the extension, which opens Demoly with the recording attached. Demoly never receives the product's password. Anything on screen can appear in the video, so suggest recording in a test account with sample data rather than one with real customer data.
 
-Demoly carries out the steps in the brief for real in that account: it fills in forms, creates items, and presses buttons such as Save or Generate, so the video can show the result. It does not delete data unless the brief asks for it, and it does not sign out or change account settings. Anything visible in the account can appear in the video, so a test account with sample data makes a better and safer video than an empty or real one.
+**Never ask for, accept, or repeat the product's password in chat.** If the user pastes one, tell them not to share it; it is not needed.
 
 ## 5. Mention the options
 
@@ -52,14 +52,13 @@ On the Customize step the user can choose the brand, the voice, captions on or o
 
 ## 6. Generate or hand off
 
-If the Demoly tools are available, follow "Generate with the Demoly tools" in the handoff reference with `kind: demo` and the direction, then stop after reporting the result. If the flow needs a sign-in, the user adds the test account on the project page (`web_url` from `plan_video`) before you call `start_video`.
+If the Demoly tools are available, follow "Generate with the Demoly tools" in the handoff reference with `kind: demo` and the direction, then stop after reporting the result. The tools film public pages only: if the flow needs a sign-in, do not call them; give the user the brief and the extension steps from section 4 instead.
 
-Otherwise, give the user the create link with `kind=demo`, their URL, and the direction (see the handoff reference), the brief in a copyable block, and these steps:
+Otherwise, for a flow that needs a sign-in, give the brief in a copyable block and the extension steps from section 4; the user pastes the brief on the page the extension opens. For a public flow, give the user the create link with `kind=demo`, their URL, and the direction (see the handoff reference), the brief in a copyable block, and these steps:
 
 1. Open the link and sign in or create a Demoly account.
 2. On the first step, "Product demo" and the direction are already selected and the URL is filled in. Paste the brief into the text box.
-3. If the flow needs a sign-in, open "Log in (optional)", choose "Use a test account", and enter the account there.
-4. Answer any questions, choose options, and generate. A demo takes longer than a launch video because Demoly explores the product first.
-5. The finished video appears in the user's Library, where it can be played and downloaded.
+3. Answer any questions, choose options, and generate. A demo takes longer than a launch video because Demoly explores the product first.
+4. The finished video appears in the user's Library, where it can be played and downloaded.
 
 Then stop. You cannot see the result, so do not claim the video was made.

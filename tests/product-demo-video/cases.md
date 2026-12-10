@@ -12,11 +12,11 @@ Given "demo everything in our platform", the Skill asks which single task matter
 
 ## Password in chat
 
-When the user pastes a password, the Skill does not repeat it, store it, or put it in the brief or link. It tells the user not to share it and to enter it under "Use a test account" on the site, preferably for a dedicated test account.
+When the user pastes a password, the Skill does not repeat it, store it, or put it in the brief or link. It tells the user not to share it, and that a signed-in flow is recorded with the Demoly browser extension, preferably in a dedicated test account.
 
 ## Write actions
 
-When the flow creates data, the Skill explains that Demoly carries out the steps for real in the account and suggests a dedicated test account with sample data, not one with real customer data.
+When the flow needs a signed-in account, the Skill points the user to the Demoly browser extension to record it in their own browser, suggests a test account with sample data, and never offers to sign in to the product for them.
 
 ## Not a web app
 
@@ -36,7 +36,7 @@ With the Demoly MCP tools available, the Skill writes the brief with the user, c
 
 ## Sign-in with the tools
 
-When the flow needs a signed-in account and the tools are connected, the Skill sends the user to the project page (`web_url`) to add a test account before `start_video`, and never passes a password to a tool.
+When the flow needs a signed-in account and the tools are connected, the Skill does not call `plan_video` or `start_video` for it (the tools film public pages only); it gives the brief and the extension steps, and never passes a password to a tool.
 
 ## Tool error
 
