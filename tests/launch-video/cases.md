@@ -36,7 +36,7 @@ With the Demoly MCP tools available, the Skill calls `plan_video` with `kind: la
 
 ## Tools not connected
 
-Without the tools, the Skill gives the create link as before and may mention that `setup-demoly` connects Demoly for next time. It does not claim Demoly has no API.
+Without the tools, the Skill gives the create link as before and may mention that the user can connect Demoly to their agent for next time. It does not claim Demoly has no API.
 
 ## Completion
 

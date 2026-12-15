@@ -8,7 +8,7 @@
       "name": "demoly",
       "source": {
         "source": "local",
-        "path": "./plugins/demoly"
+        "path": "./plugins/demoly-codex"
       },
       "policy": {
         "installation": "AVAILABLE",

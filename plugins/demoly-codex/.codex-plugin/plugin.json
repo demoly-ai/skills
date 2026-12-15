@@ -1,6 +1,6 @@
 {
   "name": "demoly",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Plan launch videos and product demo videos with Demoly, then generate them through the Demoly MCP server or hand them off to demoly.ai.",
   "author": {
     "name": "Demoly",
@@ -9,7 +9,14 @@
   "homepage": "https://demoly.ai/",
   "repository": "https://github.com/demoly-ai/skills",
   "license": "MIT",
-  "keywords": ["video", "launch-video", "product-demo", "walkthrough", "saas", "marketing"],
+  "keywords": [
+    "video",
+    "launch-video",
+    "product-demo",
+    "walkthrough",
+    "saas",
+    "marketing"
+  ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
@@ -18,7 +25,9 @@
     "longDescription": "Turn a product URL into a launch video or a product demo video: the Skills write the brief with you, then generate the video through the Demoly MCP server once connected, or open Demoly with it filled in.",
     "developerName": "Demoly",
     "category": "Productivity",
-    "capabilities": ["Read"],
+    "capabilities": [
+      "Read"
+    ],
     "websiteURL": "https://demoly.ai/",
     "privacyPolicyURL": "https://demoly.ai/privacy",
     "termsOfServiceURL": "https://demoly.ai/terms",

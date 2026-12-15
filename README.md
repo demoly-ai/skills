@@ -6,9 +6,9 @@ Official Agent Skills from [Demoly](https://demoly.ai/). Give your AI agent a pr
 
 | Skill | Use it for |
 | --- | --- |
-| [`launch-video`](plugins/demoly/skills/launch-video/SKILL.md) | A narrated launch or promo video built from your product's website: launches, landing pages, social posts. |
-| [`product-demo-video`](plugins/demoly/skills/product-demo-video/SKILL.md) | A narrated walkthrough recorded in your real web app, optionally signed in: feature tours, onboarding, sales demos. |
-| [`setup-demoly`](plugins/demoly/skills/setup-demoly/SKILL.md) | Connect your agent to Demoly by signing in with your Demoly account (or with an API key), so it can generate videos and check their progress from the chat. |
+| [`launch-video`](plugins/demoly-codex/skills/launch-video/SKILL.md) | A narrated launch or promo video built from your product's website: launches, landing pages, social posts. |
+| [`product-demo-video`](plugins/demoly-codex/skills/product-demo-video/SKILL.md) | A narrated walkthrough recorded in your real web app, optionally signed in: feature tours, onboarding, sales demos. |
+| [`setup-demoly`](plugins/demoly-codex/skills/setup-demoly/SKILL.md) | Connect your agent to Demoly by signing in with your Demoly account (or with an API key), so it can generate videos and check their progress from the chat. |
 
 Your agent reads your product page and drafts the brief with you (audience, what to lead with, which flow to show). Then:
 
@@ -37,11 +37,11 @@ If you installed an earlier version as `demoly-skills`, remove it and install `d
 
 ### DeepSeek Harness
 
-DeepSeek Harness loads Skills from `~/.agents/skills` (all your projects) or `.agents/skills` in a project, so no plugin is needed. Copy the folders under `plugins/demoly/skills/` into one of them:
+DeepSeek Harness loads Skills from `~/.agents/skills` (all your projects) or `.agents/skills` in a project, so no plugin is needed. Copy the folders under `plugins/demoly-codex/skills/` into one of them:
 
 ```bash
 git clone https://github.com/demoly-ai/skills.git demoly-skills
-mkdir -p ~/.agents/skills && cp -R demoly-skills/plugins/demoly/skills/* ~/.agents/skills/
+mkdir -p ~/.agents/skills && cp -R demoly-skills/plugins/demoly-codex/skills/* ~/.agents/skills/
 ```
 
 ### Other agents (Cursor, Gemini CLI, Copilot, Windsurf and more)
@@ -52,7 +52,7 @@ With the [Skills CLI](https://github.com/vercel-labs/skills):
 npx skills add demoly-ai/skills
 ```
 
-Or copy the folders under `plugins/demoly/skills/` into your agent's Skills directory, for example `~/.claude/skills/` or `~/.agents/skills/`.
+Or copy the folders under `plugins/demoly-codex/skills/` into your agent's Skills directory, for example `~/.claude/skills/` or `~/.agents/skills/`.
 
 ## Just ask
 
@@ -82,7 +82,7 @@ Set up Demoly so you can make the video for me.
 
 ## Repository
 
-- The plugin lives in [`plugins/demoly/`](plugins/demoly/); that folder is what plugin directories receive. Validation scripts and behavior cases stay outside it.
+- Two plugin folders, both named `demoly` when installed: [`plugins/demoly-codex/`](plugins/demoly-codex/) holds every Skill and is the source of truth; [`plugins/demoly-claude/`](plugins/demoly-claude/) is what the Claude plugin directory receives: the two video Skills (identical copies), the MCP server and no setup material, because the directory refuses plugin files that pair commands or web addresses with settings or credentials. In Claude Code, sign in through `/mcp` instead of `setup-demoly`. Validation scripts and behavior cases stay outside both folders.
 - [Architecture](docs/ARCHITECTURE.md): layout and rules for adding Skills.
 - [Roadmap](ROADMAP.md).
 - Validate before committing: `python3 scripts/validate_repository.py`.

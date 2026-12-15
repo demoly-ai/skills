@@ -4,7 +4,7 @@ Shared by `launch-video` and `product-demo-video`. Keep both copies identical.
 
 ## Generate with the Demoly tools
 
-If the Demoly MCP tools are available (`plan_video`, `start_video`, `get_video`, `get_account`, `list_videos`, usually from a server named `demoly`), generate in the chat instead of handing off a link. If they are not, use the create link below; the user can connect them later with the `setup-demoly` Skill.
+If the Demoly MCP tools are available (`plan_video`, `start_video`, `get_video`, `get_account`, `list_videos`, usually from a server named `demoly`), generate in the chat instead of handing off a link. If they are not, use the create link below; the user can connect Demoly to their agent later.
 
 1. `plan_video` with `url`, `kind` (`demo` or `launch`), `direction` (demo only, same values as the link), and `brief` (the brief you wrote with the user). It creates a draft and has Demoly tidy the brief. It spends no credits.
 2. If it returns `status: needs_clarification`, ask the user its `questions` and call `plan_video` again with the same `plan_id` and the answers as `clarifications` (`[{question, answer}]`).

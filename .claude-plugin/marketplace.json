@@ -9,9 +9,9 @@
   "plugins": [
     {
       "name": "demoly",
-      "source": "./plugins/demoly",
+      "source": "./plugins/demoly-claude",
       "description": "Plan launch videos and product demo videos with Demoly, then generate them through the Demoly MCP server or hand them off to demoly.ai.",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "author": {
         "name": "Demoly"
       },
@@ -19,7 +19,14 @@
       "repository": "https://github.com/demoly-ai/skills",
       "license": "MIT",
       "category": "productivity",
-      "tags": ["video", "launch-video", "product-demo", "walkthrough", "saas", "marketing"]
+      "tags": [
+        "video",
+        "launch-video",
+        "product-demo",
+        "walkthrough",
+        "saas",
+        "marketing"
+      ]
     }
   ]
 }
