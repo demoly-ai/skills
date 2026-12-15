@@ -48,7 +48,7 @@ Ask whether the flow needs a signed-in account in the product.
 
 ## 5. Mention the options
 
-On the Customize step the user can choose the brand, the voice, captions on or off, an intro and outro, and a style (Blue Professional by default, or another named style such as Bold Poster or Capsule). The brand is the one for the product's site (logo, colors and fonts), read from the site the first time and kept under Brand Kit in Demoly; the video uses its colors and fonts and ends on its logo, and the user can pick another of their brands or No brand. The style sets the title cards and the cover; the product itself is shown as it is, and colors follow the brand, or the product's page when it has its own. The video is landscape (16:9) and aims for about a minute. Do not promise other formats or lengths.
+On the Customize step the user can choose the brand, the voice, captions on or off, and an intro and outro. The brand is the one for the product's site (logo, colors and fonts), read from the site the first time and kept under Brand Kit in Demoly; the video uses its colors and fonts and ends on its logo, and the user can pick another of their brands or No brand. The product itself is shown as it is; without a brand, colors follow the product's page when it has its own. The video is landscape (16:9) and aims for about a minute. Do not promise other formats or lengths.
 
 ## 6. Generate or hand off
 

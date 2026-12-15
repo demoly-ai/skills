@@ -5,7 +5,7 @@ description: Plan a narrated launch or promo video for a software product with D
 
 # Launch Video
 
-Demoly makes a narrated launch video from a product's public website: it reads the page, writes the script, picks a visual style, adds voice-over, music and captions, and renders an MP4. Your job is to prepare a strong brief with the user and hand it to Demoly's create page. You do not render the video yourself: Demoly generates it, either through the Demoly tools if they are connected or on demoly.ai through a create link.
+Demoly makes a narrated launch video from a product's public website: it reads the page, writes the script, adds voice-over, music and captions, and renders an MP4. Your job is to prepare a strong brief with the user and hand it to Demoly's create page. You do not render the video yourself: Demoly generates it, either through the Demoly tools if they are connected or on demoly.ai through a create link.
 
 Read [Demoly handoff](references/demoly-handoff.md) before generating or giving the user a link. It covers the URL format, accounts, limits, and what not to promise.
 
@@ -34,10 +34,9 @@ See [examples](references/briefs.md) for well-formed briefs.
 On the Customize step the user can choose, all optional:
 
 - Brand: the brand for the product's site (logo, colors and fonts), read from the site the first time and kept under Brand Kit in Demoly. The video uses its colors and fonts and ends on its logo. The user can pick another of their brands or No brand.
-- Style: one of the named styles, such as Blue Professional (the default), Bold Poster, or Capsule. Colors follow the brand, or the product's page when it has its own.
 - Voice, background music on or off, and captions on or off. The video always ends on a closing card.
 
-Blue Professional is preselected; suggest another style only when the user describes a look. The video is landscape (16:9) and aims for about a minute. Do not promise other formats or lengths.
+Without a brand, colors follow the product's page when it has its own. The video is landscape (16:9) and aims for about a minute. Do not promise other formats or lengths.
 
 ## 4. Generate or hand off
 
